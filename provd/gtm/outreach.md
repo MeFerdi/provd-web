@@ -58,7 +58,7 @@ Payouts Starter from $300 a month for 25,000 checks, invoiced in USD.
 
 ### 1d. Solana payment and payout apps (lookalike-address check)
 
-Only send once the Solana check is live, or frame it as a design-partner ask (below).
+The check is live (provd.tech/check#lookalike). Lead with "Try a real case" on that page, then the design-partner ask.
 
 **Design-partner email**
 

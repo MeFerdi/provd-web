@@ -12,6 +12,14 @@ several ecosystems. Provd's live Tron product qualifies as it is.
 after registering **[verify]**. Plan for the usual set: project description, a short pitch video, a
 technical demo video, and a code repository the judges can open.
 
+## Shipped for the submission (2026-10-04)
+
+- Solana adapter (USDC, USDT, SOL; associated token accounts derived locally), Solana frozen-account sync.
+- `lookalike_destination` signal (Tron and Solana) and the free lookalike check (API + /check page).
+- Live demo on mainnet data: a wallet received 17,950.70 USDT from `EKYWxPNq…vJKC` and, the same minute, dust from
+  the lookalike `EKYWHE68…vJKC`. Provd: lookalike, critical. A payout of 16,121.97 USDC to the copy
+  `85LZbPfx…rUQZ` scores 1000 (reject: lookalike + dust sender); to the real `85LZNbzX…rUQZ`, 0 (release).
+
 ## Strategy
 
 - **Submit the real product, not a hack.** Colosseum evaluates founders for investment. A live product with
@@ -60,7 +68,9 @@ dust within about a day, a median of 5 minutes after a real payment.
 - Signed decision records sealed into Merkle batches and anchored to Bitcoin, verifiable in the browser
   (provd.tech/verify) without trusting us.
 - Pay-as-you-go billing: 300 free checks a month, bundles from $20, card, M-Pesa and USDT top-ups.
-- On Solana: `<what shipped in the nine days>`.
+- On Solana: USDC/USDT checks with Circle's and Tether's frozen accounts, and **lookalike-destination detection**:
+  a payout to an address that imitates one of your payees is rejected before it leaves, and addresses that only
+  send dust are flagged. Free public version at provd.tech/check#lookalike and `POST /v1/lookalike`.
 
 **Why now / why us:**
 Stablecoins are becoming the dollar rail for emerging markets, and the risk sits at the moment of release.
