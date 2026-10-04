@@ -32,7 +32,7 @@ better. Proposed, in order of value:
 
 | Page | Searches it answers | Built on |
 |---|---|---|
-| `/address-poisoning-check` | "address poisoning check", "lookalike wallet address", "did I get address poisoned", "zero value transfer scam" | the lookalike check |
+| `/address-poisoning-check` (built) | "address poisoning check", "lookalike wallet address", "did I get address poisoned", "zero value transfer scam" | the lookalike check |
 | `/usdt-frozen-address-check` | "check if USDT address is frozen", "Tether blacklist check", "USDT TRC20 frozen" | Tether/Circle freeze lists |
 | `/crypto-sanctions-check` | "OFAC sanctioned crypto address check", "is this wallet sanctioned" | OFAC SDN screening |
 | `/research/solana-address-poisoning` | "Solana address poisoning statistics", "how common is address poisoning" | the 147-wallet measurement (13.6% targeted within a day, median 5 minutes) |
