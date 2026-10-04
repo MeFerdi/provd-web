@@ -65,7 +65,7 @@ Subject: Which of last month's wallets would you have held?
 >
 > A concrete offer: send me up to 20 wallet addresses you traded with last month. I'll send back which
 > ones I would have held and the reason for each (for example, direct trades with wallets Tether has
-> frozen). It uses only public Tron data and takes you two minutes.
+> frozen or that are on the US sanctions list). It uses only public Tron data and takes you two minutes.
 >
 > You can also try any wallet yourself here: https://provd.tech/check
 >
