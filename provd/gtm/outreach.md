@@ -28,14 +28,15 @@ The offer: "Send me 20 wallets you traded with last month; I'll tell you which o
 
 **Email**
 
-Subject: Checking the crypto side before you pay out shillings
+Subject: Screening wallets before you pay out, with a record your bank can check
 
 > Hi <Name>,
 >
-> I'm Ferdinand, founder of Provd. We run a check before a ramp releases funds: the customer's wallet history
-> (including Tether's frozen list), how the amount compares with their history and yours, and SIM-swap or new
-> device signals if you already collect them. Each check comes back in seconds with the reasons and a signed
-> record you can show your compliance team or an auditor.
+> I'm Ferdinand, founder of Provd. We run a check before a ramp releases funds: the customer's wallet and the
+> wallets it has dealt with, against the US Treasury (OFAC) sanctions list and the addresses Tether and Circle have
+> frozen; how the amount compares with their history and yours; and SIM-swap or new-device signals if you already
+> collect them. Each check comes back in seconds with the reasons, and every decision is signed and timestamped on
+> Bitcoin, so when your bank partner asks how you screen before paying out, you can show them every check you ran.
 >
 > If useful, send me up to 50 wallets from last month's off-ramp orders and I'll return which I would have held
 > and why. Public chain data only; nothing about your customers leaves your side.
@@ -50,6 +51,26 @@ Subject: Checking the crypto side before you pay out shillings
 > Hi <Name>, I'm building pre-release checks for ramps: score the wallet and the amount before you pay out,
 > with a signed record for compliance. Happy to run 50 of your recent wallets for free. 15 minutes of your
 > view would help.
+
+### 1e. Non-custodial escrows and contract-driven ramps
+
+**Email**
+
+Subject: The check before your escrow releases
+
+> Hi <Name>,
+>
+> I'm Ferdinand, founder of Provd. In a non-custodial escrow, once the contract releases there's no freeze and no
+> clawback, so the only check that counts is the one before. Provd is that check: your arbiter or relayer calls us
+> before signing, and only signs when the decision says release. Each decision screens the destination against
+> sanctions and issuer-frozen lists, catches lookalike (poisoned) addresses, uses your own dispute history, and comes
+> back signed so you can show later why a release went ahead.
+>
+> We're also designing on-chain verifiable release attestations, so a contract can check Provd's decision itself.
+> If you're building an escrow, I'd value 20 minutes on what that would need to look like for you.
+>
+> Ferdinand
+> provd.tech/docs/non-custodial
 
 ### 1c. Payout platforms (remittance, payroll, marketplaces)
 

@@ -16,12 +16,16 @@ and keeps proof of every decision.
 
 ## 2. Who we sell to
 
-| Segment | Their pain | Trigger to buy | Where they are |
-|---|---|---|---|
-| P2P desks and merchants | Reversed M-Pesa or bank payments, fake confirmations | A recent loss; exchange account frozen for receiving tainted USDT | Telegram and X, local crypto meetups, exchange merchant programmes |
-| On/off-ramps | Fraud on payouts; compliance asks "why did you release this?" | Licensing, an audit, a bank partner's questions | LinkedIn, fintech events, associations |
-| Payout platforms | Account takeovers, payouts to wrong or poisoned addresses | Fraud spike; new corridor launch | LinkedIn, stablecoin and remittance events |
-| Solana payment apps | Address poisoning against their users and ops | Users losing funds to lookalikes | Superteam, Colosseum, Solana X |
+| Priority | Segment | Their pain | What Provd does for it | Trigger to buy | Where they are |
+|---|---|---|---|---|---|
+| 1. First revenue | **Professional P2P desks** (market makers on Binance, Bybit, Noones and their own channels, in Africa, LatAm, Southeast Asia) | Reversed mobile-money or bank payments, fake confirmations, SIM-swap takeovers; thin margins, so one large reversal can erase days of profit (ask desks for their numbers; don't assert them) | Tainted-wallet exposure (Tether frozen list, OFAC sanctions); the desk's own reversal history; amount spikes against its per-currency baselines; SIM-swap signals if the desk has a provider. Check trades above a threshold rather than every trade, since a check takes a few seconds | A recent loss; an exchange account frozen for receiving tainted USDT | Telegram and X, local crypto meetups, exchange merchant programmes |
+| 2. Strategic story | **Non-custodial and hybrid platforms** (P2P escrows, contract-driven ramps) | Once the contract releases, funds are gone: no freeze, no clawback | The check runs before the release: the arbiter or relayer only signs when Provd says release. Lookalike-destination detection. Next: on-chain verifiable release attestations (`frontend/src/content/docs/non-custodial.mdx`) | Launching or moving to non-custodial escrow; a disputed release | Colosseum, Superteam, Solana and EVM builder communities |
+| 3. After a few references | **Licensed on/off-ramps** that depend on a bank partner | Losing the bank account if the bank sees exposure to fraud or illicit funds | OFAC sanctions and frozen-wallet screening before release, and a verifiable audit trail of every pre-release check (signed, anchored to Bitcoin). This is evidence of a screening process, not a full compliance programme: no KYC, Travel Rule or suspicious-activity reporting | Licensing, a bank's due-diligence questionnaire, an audit | LinkedIn, fintech events, associations |
+| 4. Opportunistic | **Payout platforms** (remittance, payroll) | Account takeovers, payouts to wrong or poisoned addresses | Amount and SIM-swap signals, lookalike destinations, sanctions | Fraud spike; new corridor | LinkedIn, stablecoin and remittance events |
+
+**Precise words for risks:** "tainted" or "exposed" for wallets that dealt with frozen or sanctioned addresses;
+"address poisoning" only for the lookalike-address scam; "audit trail" or "evidence of screening", never "proves
+you aren't laundering money".
 
 ## 3. Message house
 
@@ -29,13 +33,15 @@ and keeps proof of every decision.
 
 | Pillar | What we say | Proof |
 |---|---|---|
-| Catch it before it leaves | One call before release; hold or reject the risky ones | Frozen wallet scores 1000 (reject); exposed wallet 540 (hold) on /check |
+| Catch it before it leaves | One call before release; hold or reject the risky ones. For contracts that can't claw back, it's the only check that matters | Frozen wallet scores 1000 (reject); exposed wallet 540 (hold); sanctioned address 1000, named; lookalike payout 1000 (reject), real payee 0 |
+| Screen what banks ask about | Sanctions (US Treasury OFAC) and issuer-frozen wallets on Tron and Solana, refreshed daily | `SANCTIONED_ADDRESS`, `SANCTIONS_EXPOSURE` in every response |
 | Know why | Every score lists the signals that moved it | Explanations in every API response and on /check |
 | Prove it later | Each decision is signed and anchored to Bitcoin; anyone can verify it | provd.tech/verify, the standalone verifier |
 | Pay for what you use | 300 free checks a month, then from $20 | Pricing page |
 
 **Words we use:** release, hold, payout, P2P, ramp, reversal, signed record, your own history.
-**Words we avoid:** "AI-powered", "revolutionary", "guaranteed", "100% safe", em dashes.
+**Words we avoid:** "AI-powered", "revolutionary", "guaranteed", "100% safe", "compliance shield", "proves you
+aren't laundering", "poisoned wallets" (for frozen-list exposure), em dashes.
 
 ## 4. Channels
 

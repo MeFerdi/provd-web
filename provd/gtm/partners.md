@@ -18,12 +18,14 @@ partner or their official pages.
 | 3 to 5 P2P desks and merchants (Kenya, Nigeria) | They lose money to reversals and fake confirmations today | Free wallet review, 30-day free pilot, early pricing locked | Report outcomes; a weekly 15-minute review; a quote if it works | Not started. Outreach week 1 (`outreach.md` 1a) |
 | 2 on/off-ramps | Higher volume, compliance needs signed records | Free review of 50 wallets; pilot in shadow mode | Outcome data; a referral to their compliance lead | Not started |
 | 2 payout platforms | Monthly-plan buyers; amount and SIM-swap signals matter most | Shadow pilot on live payouts | Introduce us to their risk lead; a case note | Not started |
+| 2 non-custodial escrows or contract-driven ramps | Shape release attestations (Provd as a release co-signer) | Free during the build; input on the attestation format | An arbiter or relayer integration in shadow mode; feedback | Not started (`outreach.md` 1e) |
 | 2 Solana payment or payout apps | Shape the lookalike-destination check | Free during the build; input on design | Payout history access (their own), feedback | Not started; after the measurement note is published |
 
 ## Data and infrastructure
 
 | Who | What we use | Status / next step |
 |---|---|---|
+| US Treasury OFAC (public SDN list) | Sanctioned digital currency addresses, refreshed daily | Live. Add UN, EU and UK lists before selling to licensed ramps in those jurisdictions |
 | TronGrid (TRON) | Tron transfers and Tether freeze events | Live on the free tier. Get an API key before launch. Ask about a startup programme **[verify]** |
 | Tether (public on-chain data) | The frozen-address list, read from the USDT contract | Live. No relationship needed; never imply endorsement |
 | Solana RPC: Helius or Alchemy | Full transaction history for the Solana check and the 90-day loss study | Needed. Sign up for a free key; ask about startup credits (Colosseum lists RPC perks for its accelerator) |
