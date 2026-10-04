@@ -16,6 +16,9 @@ technical demo video, and a code repository the judges can open.
 
 - Solana adapter (USDC, USDT, SOL; associated token accounts derived locally), Solana frozen-account sync.
 - `lookalike_destination` signal (Tron and Solana) and the free lookalike check (API + /check page).
+- Release attestations: Provd signs an EIP-712 release that an escrow contract verifies on-chain; Solidity
+  verifier + example escrow, end-to-end tested on a local chain (tampering, other escrows, wrong keys, replays and
+  expiry all rejected).
 - Live demo on mainnet data: a wallet received 17,950.70 USDT from `EKYWxPNq…vJKC` and, the same minute, dust from
   the lookalike `EKYWHE68…vJKC`. Provd: lookalike, critical. A payout of 16,121.97 USDC to the copy
   `85LZbPfx…rUQZ` scores 1000 (reject: lookalike + dust sender); to the real `85LZNbzX…rUQZ`, 0 (release).

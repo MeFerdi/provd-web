@@ -66,8 +66,8 @@ Subject: The check before your escrow releases
 > sanctions and issuer-frozen lists, catches lookalike (poisoned) addresses, uses your own dispute history, and comes
 > back signed so you can show later why a release went ahead.
 >
-> We're also designing on-chain verifiable release attestations, so a contract can check Provd's decision itself.
-> If you're building an escrow, I'd value 20 minutes on what that would need to look like for you.
+> If your contract releases by itself, Provd can sign a release attestation that the contract verifies on-chain
+> before paying out (we publish a Solidity verifier). I'd value 20 minutes to see whether it fits your escrow.
 >
 > Ferdinand
 > provd.tech/docs/non-custodial
