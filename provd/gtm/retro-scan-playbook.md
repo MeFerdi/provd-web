@@ -1,7 +1,8 @@
 # Running a licence-readiness retro-scan for a prospect
 
 The free offer from `strategy-2026-10.md`: a ramp or OTC desk sends its recent payouts, and Provd shows what its
-history would have looked like through Provd, mapped to its Kenya VASP obligations.
+history would have looked like through Provd, mapped to its obligations: the FATF Recommendations by default, or a
+jurisdiction profile (`--framework kenya`).
 
 ## 1. Get the data, privately
 - Ask for a CSV of the last 90 days of payouts (or counterparties): one row per payout with the destination wallet,
@@ -21,7 +22,7 @@ cd provd/backend
 export DECISION_SIGNING_KEY=$(grep ^DECISION_SIGNING_KEY ~/.config/provd/production-secrets.env | cut -d= -f2)
 
 .venv/bin/python -m app.retroscan ~/provd-scans/acme/payouts.csv --client "Acme Ramp" \
-  --out ~/provd-scans/acme/report --refresh
+  --out ~/provd-scans/acme/report --refresh --framework kenya   # or leave out for FATF
 ```
 - `--refresh` updates the sanctions list and the Tron and Solana freeze lists from their sources first (about a minute).
 - `--deep 300` (default) gives the 300 highest-value payees full on-chain analysis (exposure to sanctioned or frozen
@@ -36,11 +37,13 @@ export DECISION_SIGNING_KEY=$(grep ^DECISION_SIGNING_KEY ~/.config/provd/product
 3. **Map to the licence:** the "What the findings relate to" table. Their application has to show sanctions screening,
    transaction monitoring and records of all activity; this is the evidence gap Provd closes.
 4. **Offer the 30-day shadow pilot:** Provd scores payouts before release alongside their current process, with a
-   signed record for each, and exports for suspicious-transaction reports. Then the founder plan.
+   signed record for each. At the end, hand them their first evidence pack
+   (`GET /v1/admin/accounts/<account>/evidence?format=html&framework=kenya` with your admin login): coverage,
+   exceptions, draft suspicious-transaction reports and every signed record. Then the founder plan.
 
 ## Limits to state honestly
-- The scan doesn't yet cover Kenya's domestic targeted-sanctions list, the platform's own fraud and reversal history,
-  or SIM-swap signals. The pilot adds the last two from their data.
+- The scan screens wallets, not people: name-based sanctions screening of customers happens at KYC. It doesn't use the
+  platform's own fraud and reversal history or SIM-swap signals; the pilot adds both from their data.
 - Findings come from public blockchain data and published lists at the time of the scan. A frozen or sanctioned
   payee is a serious risk signal for their compliance review, not a legal determination.
 - Summaries of obligations are from published legal commentary, not legal advice.

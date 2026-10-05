@@ -122,12 +122,17 @@ Why ramps lead:
 
 ## Positioning
 
-**Category:** release controls and audit evidence for stablecoin ramps.
+**Decision (5 Oct 2026): the positioning stays global.** Kenya's deadline makes it the first market, not the
+identity. The product maps to the FATF Recommendations by default, the baseline for VASPs everywhere, with
+jurisdiction profiles (Kenya first) for local instruments.
+
+**Category:** release controls and audit evidence for stablecoin money movement.
 
 **One line:** *Release stablecoins safely, and prove it to your regulator.*
 
-**For:** stablecoin↔mobile-money ramps, OTC desks and payment processors operating under Kenya's VASP regime
-(then Nigeria and South Africa).
+**For:** ramps, OTC desks, payment processors and payout platforms anywhere a regulator, a bank or a partner asks how
+they screen releases. **First market:** stablecoin↔mobile-money ramps getting licensed in Kenya (then Nigeria and
+South Africa).
 
 **Against:** spreadsheets plus free checkers (too manual to show a regulator), or enterprise analytics (too
 expensive, blind to SIM swap and M-Pesa, and no evidence of each decision).
@@ -163,8 +168,10 @@ expensive, blind to SIM swap and M-Pesa, and no evidence of each decision).
 
 1. **Retro-scan** (built: `python -m app.retroscan`, see `retro-scan-playbook.md`): a CSV of payout wallets in, a
    signed report out, with findings mapped to obligations. This is the sales tool.
-2. **Evidence export:** decision records by period (CSV and PDF), and an STR draft in goAML-friendly fields.
-3. **Kenyan targeted-sanctions and UN list screening,** next to OFAC.
+2. **Evidence packs** (built: `GET /v1/evidence`, docs page "Compliance evidence packs"): coverage, exceptions, draft
+   STRs and the full signed record set for any period, mapped to FATF or a jurisdiction profile.
+3. ~~Kenyan targeted-sanctions and UN list screening~~: dropped. Those lists name people and companies (almost no
+   wallet addresses), which is screened at KYC by vendors like Sumsub and Smile ID. Partner, don't rebuild.
 4. **Bulk outcome and history import** (SIM swap, reversals, fraud), so local signals work from day one.
 5. **Production hosting:** always-on, ideally in-region, with a data-processing agreement and data-residency
    answers for licensed firms.
